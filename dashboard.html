@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P'Boro Match Report</title>
+<style>
+:root{--bg:#0f1923;--panel:#1a2332;--panel2:#1e2a3a;--border:#2a3a4a;--blue:#4a9eff;--red:#ff5a5a;--green:#4caf50;--orange:#ffa726;--text:#e0e6ed;--dim:#8a9bb0;--xs:#6a7b8a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;}
+.header{background:var(--panel);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;}
+.header-wrap{background:var(--panel);border-bottom:1px solid var(--border);}
+.tabs-wrap{background:var(--panel);border-bottom:1px solid var(--border);}
+.badge{background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;}
+.match-title{font-size:20px;font-weight:700;margin:4px 0 2px;}
+.match-title span{color:var(--blue);}
+.match-meta{color:var(--dim);font-size:12px;}
+.score-box{display:flex;align-items:center;gap:16px;font-size:52px;font-weight:800;line-height:1;}
+.content{padding:20px 24px;max-width:1400px;margin:0 auto;}
+.sec{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--xs);text-transform:uppercase;margin:22px 0 10px;}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px;}
+.cbar{height:28px;display:flex;border-radius:4px;overflow:hidden;}
+.cbar-h{background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;}
+.cbar-a{background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:1;}
+.f3-sub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
+.f3-item{background:var(--panel2);border-radius:6px;padding:10px 14px;}
+.f3-h{color:var(--blue);font-size:22px;font-weight:700;}
+.f3-a{color:var(--red);font-size:22px;font-weight:700;}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.shot-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.shot-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);}
+.shot-row:last-child{border-bottom:none;}
+.chance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.chance-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.chance-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.chance-row:last-child{border-bottom:none;}
+.shotmap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}
+.shotmap-panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.shot-dot{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;}
+.shotmap-stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);}
+.sm-s{text-align:center;padding:8px 4px;border-right:1px solid var(--border);}
+.sm-s:last-child{border-right:none;}
+.atk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.atk-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.atk-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);}
+.atk-row:last-of-type{border-bottom:none;}
+.green{color:#4caf50;}.red{color:#ff5a5a;}.blue{color:#4a9eff;}.orange{color:#ffa726;}
+.mini-bar{height:5px;border-radius:3px;display:flex;overflow:hidden;margin-top:10px;}
+.mb-g{background:#4caf50;}.mb-r{background:#ff5a5a;flex:1;}
+.mini-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:3px;}
+.trans-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.sp-table{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;}
+.sp-h{color:var(--blue);font-weight:700;font-size:14px;text-align:right;}
+.sp-a{color:var(--red);font-weight:700;font-size:14px;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.stats-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.stat-row:last-child{border-bottom:none;}
+.ball-lost-wrap{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:12px;}
+.ret-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.ret-row:last-child{border-bottom:none;}
+#loading{display:flex;align-items:center;justify-content:center;height:100vh;font-size:18px;color:var(--dim);}
+#app{display:none;}
+</style>
+</head>
+<body>
+<div id="loading">⚽ 로딩 중...</div>
+<div id="app"></div>
+<script>
+const $=id=>document.getElementById(id);
+function bw(a,b){const t=(a+b)||1;return[Math.round(a/t*100),Math.round(b/t*100)];}
+function mb(s,u){return`<div class="mini-bar"><div class="mb-g" style="width:${s}%"></div><div class="mb-r"></div></div><div class="mini-lbl"><span class="green">${s}% Successful</span><span class="red">${u}% Unsuccessful</span></div>`;}
+
+function renderHeader(d){
+  const m=d.team_report.match;
+  const rc=m.result==='W'?'#2ecc71':m.result==='L'?'#e74c3c':'#f39c12';
+  const rl=m.result==='W'?'WIN':m.result==='L'?'LOSS':'DRAW';
+  return`<div class="header-wrap"><div class="header"><div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
+      <span class="badge" style="background:${rc}">${rl}</span>
+      <span style="color:var(--dim);font-size:11px">${m.age_group} · ${m.venue.toUpperCase()} · ${m.competition.toUpperCase()}</span>
+    </div>
+    <div class="match-title"><span>${m.home_team||'Peterborough United'}</span> vs ${m.opposition}</div>
+    <div class="match-meta">${m.date} · Formation: ${m.formation} · Total Play Time: ${m.play_time_min} min</div>
+  </div>
+  <div>
+    <div class="score-box">
+      <span style="color:var(--blue)">${m.goal_scored}</span>
+      <span style="color:var(--dim);font-size:28px">—</span>
+      <span style="color:var(--red)">${m.goal_conceded}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px">
+      <span style="color:var(--blue)">P'boro</span>
+      <span style="color:var(--red)">${m.opposition}</span>
+    </div>
+  </div></div></div>`;
+}
+
+function renderPossession(d){
+  const p=d.team_report.possession, opp=d.team_report.match.opposition;
+  return`<div class="sec">Possession</div><div class="panel">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:600">
+      <span style="color:var(--blue)">P'boro <b>${Math.round(p.pboro_min)} min</b></span>
+      <span style="color:var(--dim);font-size:11px">Ball in Play: ${Math.round(p.ball_in_play_min)} min</span>
+      <span style="color:var(--red)"><b>${Math.round(p.opp_min)} min</b> ${opp}</span>
+    </div>
+    <div class="cbar"><div class="cbar-h" style="width:${p.pboro_pct}%">${p.pboro_pct}%</div><div class="cbar-a">${p.opp_pct}%</div></div>
+  </div>`;}
+
+function renderFinal3(d){
+  const f=d.team_report.final_third, tb=d.team_report.touches_box;
+  const opp=d.team_report.match.opposition;
+  const [hw]=bw(f.pboro_total,f.opp_total);
+  const [tbh]=bw(tb.pboro,tb.opp);
+  function f3row(label, ph, ah){
+    return`<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)">
+      <span style="color:var(--blue);font-weight:700;font-size:15px">${ph}</span>
+      <span style="color:var(--dim);font-size:11px;text-align:center;min-width:160px">${label}</span>
+      <span style="color:var(--red);font-weight:700;font-size:15px;text-align:right">${ah}</span>
+    </div>`;}
+  return`<div class="sec">Final 1/3 Entry</div><div class="panel">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:600">
+      <span style="color:var(--blue)">P'boro <b>${f.pboro_total}</b></span>
+      <span style="color:var(--dim);font-size:11px">Final 1/3 Entries</span>
+      <span style="color:var(--red)"><b>${f.opp_total}</b> ${opp}</span>
+    </div>
+    <div class="cbar"><div class="cbar-h" style="width:${hw}%">${f.pboro_total}</div><div class="cbar-a">${f.opp_total}</div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:14px;margin-bottom:6px;font-size:11px;font-weight:600">
+      <span style="color:var(--blue)">P'boro</span>
+      <span style="color:var(--red)">${opp}</span>
+    </div>
+    ${f3row('Open Play to Final 1/3', f.pboro_open_play, f.opp_open_play)}
+    ${f3row('Throw-in to Final 1/3', f.pboro_throw_in, f.opp_throw_in)}
+    ${f3row('Transition in 1/3', f.pboro_transition, f.opp_transition)}
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Touches in the Box</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:600">
+        <span style="color:var(--blue)">P'boro <b>${tb.pboro}</b></span>
+        <span style="color:var(--red)"><b>${tb.opp}</b> ${opp}</span>
+      </div>
+      <div class="cbar" style="height:22px"><div class="cbar-h" style="width:${tbh}%">${tb.pboro}</div><div class="cbar-a">${tb.opp}</div></div>
+    </div>
+  </div>`;}
+
+function renderShotDetails(d){
+  const s=d.team_report.shots, sc=d.team_report.shot_chances;
+  const opp=d.team_report.match.opposition;
+  function bigCard(title,color,chances,shots,onPct,on,off,blk,inbox){
+    return`<div class="shot-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:${color};text-transform:uppercase;margin-bottom:10px">${title}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="text-align:center;background:var(--panel2);border-radius:6px;padding:10px">
+          <div style="font-size:30px;font-weight:800;color:${color};line-height:1">${chances}</div>
+          <div style="font-size:10px;color:var(--dim);margin-top:2px">Chances</div>
+        </div>
+        <div style="text-align:center;background:var(--panel2);border-radius:6px;padding:10px">
+          <div style="font-size:30px;font-weight:800;color:${color};line-height:1">${shots}</div>
+          <div style="font-size:10px;color:var(--dim);margin-top:2px">Shots</div>
+        </div>
+        <div style="text-align:center;background:var(--panel2);border-radius:6px;padding:10px">
+          <div style="font-size:30px;font-weight:800;color:#4caf50;line-height:1">${onPct}%</div>
+          <div style="font-size:10px;color:var(--dim);margin-top:2px">On Target %</div>
+        </div>
+      </div>
+      <div class="shot-row"><span style="color:var(--dim)">On Target</span><span style="font-weight:700;color:${color}">${on}</span></div>
+      <div class="shot-row"><span style="color:var(--dim)">Off Target</span><span style="font-weight:700;color:#ffa726">${off}</span></div>
+      <div class="shot-row"><span style="color:var(--dim)">Blocked</span><span style="font-weight:700">${blk}</span></div>
+      <div class="shot-row"><span style="color:var(--dim)">In the Box</span><span style="font-weight:700">${inbox}</span></div>
+    </div>`;}
+  return`<div class="sec">Shot Details</div>
+  <div class="shot-grid">
+    ${bigCard("P'Boro",'var(--blue)',s.pboro_chances,s.pboro.total,s.pboro.on_target_pct,s.pboro.on_target,s.pboro.off_target,s.pboro.blocked,s.pboro.in_box)}
+    ${bigCard(opp,'var(--red)',s.opp_chances,s.opp.total,s.opp.on_target_pct,s.opp.on_target,s.opp.off_target,s.opp.blocked,s.opp.in_box)}
+  </div>
+  <div class="chance-grid">
+    <div class="chance-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Shot Origin</div>
+      <div style="display:flex;justify-content:flex-end;gap:12px;font-size:10px;color:var(--dim);margin-bottom:4px"><span style="color:var(--blue)">P'boro</span><span style="color:var(--red)">${opp}</span></div>
+      <div class="chance-row"><span style="color:var(--dim)">From Open Play</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_open_play}</span><span style="color:var(--red);font-weight:700">${sc.opp_open_play}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">From Transition</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_transition}</span><span style="color:var(--red);font-weight:700">${sc.opp_transition}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">From Set Play</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_set_play}</span><span style="color:var(--red);font-weight:700">${sc.opp_set_play}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">From Restart</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_restart}</span><span style="color:var(--red);font-weight:700">${sc.opp_restart}</span></div></div>
+    </div>
+    <div class="chance-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Shot Type</div>
+      <div style="display:flex;justify-content:flex-end;gap:12px;font-size:10px;color:var(--dim);margin-bottom:4px"><span style="color:var(--blue)">P'boro</span><span style="color:var(--red)">${opp}</span></div>
+      <div class="chance-row"><span style="color:var(--dim)">By Cross</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_cross}</span><span style="color:var(--red);font-weight:700">${sc.opp_cross}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">By Counterattack</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_counter}</span><span style="color:var(--red);font-weight:700">${sc.opp_counter}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">By Through Pass</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${sc.pboro_through}</span><span style="color:var(--red);font-weight:700">${sc.opp_through}</span></div></div>
+      <div class="chance-row"><span style="color:var(--dim)">In the Box</span><div style="display:flex;gap:12px"><span style="color:var(--blue);font-weight:700">${s.pboro.in_box}</span><span style="color:var(--red);font-weight:700">${s.opp.in_box}</span></div></div>
+    </div>
+  </div>`;}
+
+function renderShotMap(d){
+  const shots=d.shot_map, s=d.team_report.shots, opp=d.team_report.match.opposition;
+  const homeName = (d.team_report.match.home_team || "P'boro");
+
+  // 좌표계: X=0-100 (공격방향, 100=골대), Y=0-100 (피치폭, 50=중앙)
+  // 실제 데이터: X=77-98, Y=28-72 (공격 하프)
+  // 가로 하프피치로 표시: X=50~100 → left 0%~100%, Y=0~100 → top 0%~100%
+  function dotHtml(sh, isHome){
+    const xN = Math.max(0, Math.min(1, (sh.x - 50) / 50));
+    const yN = Math.max(0, Math.min(1, sh.y / 100));
+    const left = xN*92+4;  // 두 팀 모두 같은 방향 (골대 오른쪽)
+    const top  = yN*86+7;
+    let bg='transparent', border='2px solid #888';
+    if(sh.goal)           { bg=isHome?'#4caf50':'#ff5a5a'; border='2px solid #fff'; }
+    else if(sh.on_target) { border=`2px solid ${isHome?'#4a9eff':'#ff5a5a'}`; }
+    else if(sh.blocked)   { border='2px dashed #aaa'; }
+    else                  { border=`2px solid ${isHome?'#ffa726':'#888'}`; }
+    const lbl=sh.goal?'GOAL':sh.on_target?'On Target':sh.blocked?'Blocked':'Off Target';
+    return `<div style="position:absolute;width:12px;height:12px;border-radius:50%;background:${bg};border:${border};transform:translate(-50%,-50%);top:${top}%;left:${left}%;cursor:pointer;z-index:2;transition:transform .15s" title="${lbl} (${sh.half})" onmouseover="this.style.transform=\'translate(-50%,-50%) scale(1.7)\'" onmouseout="this.style.transform=\'translate(-50%,-50%)\'"></div>`;
+  }
+
+  const pH=shots.filter(x=>x.team==='pboro'), pA=shots.filter(x=>x.team==='opp');
+  const pG=pH.filter(x=>x.goal).length, pOn=pH.filter(x=>x.on_target&&!x.goal).length;
+  const pOff=pH.filter(x=>x.off_target).length, pBlk=pH.filter(x=>x.blocked).length, pBox=pH.filter(x=>x.in_box).length;
+  const oG=pA.filter(x=>x.goal).length, oOn=pA.filter(x=>x.on_target&&!x.goal).length;
+  const oOff=pA.filter(x=>x.off_target).length, oBlk=pA.filter(x=>x.blocked).length, oBox=pA.filter(x=>x.in_box).length;
+
+  // 가로 하프피치 SVG: 골대 오른쪽, 하프라인 왼쪽
+  const pitchSVG = `<svg viewBox="0 0 100 65" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;width:100%;height:100%">
+    <rect x="1" y="1" width="98" height="63" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
+    <line x1="1" y1="1" x2="1" y2="64" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
+    <path d="M1 19 A16 16 0 0 1 1 46" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".6"/>
+    <rect x="72" y="13" width="27" height="39" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
+    <rect x="88" y="22" width="11" height="21" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".6"/>
+    <rect x="99" y="26.5" width="1.5" height="12" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/>
+    <circle cx="83" cy="32.5" r="0.8" fill="rgba(255,255,255,.6)"/>
+    <path d="M72 19 A13 13 0 0 0 72 46" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".6"/>
+  </svg>`;
+
+  function panel(teamShots, isHome, title, goals, onT, offT, blk, inbox){
+    const bg  = isHome ? 'linear-gradient(135deg,#1a4a22,#1e5530)' : 'linear-gradient(135deg,#4a1a1a,#551e1e)';
+    const col = isHome ? 'var(--blue)' : 'var(--red)';
+    return `<div class="shotmap-panel">
+      <div style="padding:8px 14px;font-size:11px;font-weight:700;color:${col}">${title} — ${teamShots.length} TOTAL (${onT+goals} ON TARGET · ${goals} GOAL${goals!==1?'S':''})</div>
+      <div style="position:relative;background:${bg};padding-top:60%;overflow:hidden">
+        ${pitchSVG}
+        ${teamShots.map(sh=>dotHtml(sh,isHome)).join('')}
+      </div>
+      <div style="display:flex;gap:14px;padding:6px 14px;font-size:11px;color:var(--dim)">
+        <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${isHome?'#4caf50':'#ff5a5a'};margin-right:4px;vertical-align:middle"></span>Goal</span>
+        <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid ${isHome?'#4a9eff':'#ff5a5a'};background:transparent;margin-right:4px;vertical-align:middle"></span>On Target</span>
+        <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid ${isHome?'#ffa726':'#aaa'};background:transparent;margin-right:4px;vertical-align:middle"></span>Off Target</span>
+      </div>
+      <div class="shotmap-stats">
+        <div class="sm-s"><div style="font-size:16px;font-weight:700;color:${col}">${goals}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">Goals</div></div>
+        <div class="sm-s"><div style="font-size:16px;font-weight:700;color:${col}">${onT}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">On Target</div></div>
+        <div class="sm-s"><div style="font-size:16px;font-weight:700;color:${col}">${offT}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">Off Target</div></div>
+        <div class="sm-s"><div style="font-size:16px;font-weight:700;color:${col}">${blk}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">Blocked</div></div>
+        <div class="sm-s"><div style="font-size:16px;font-weight:700;color:${col}">${inbox}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">In Box</div></div>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="sec">Shot Map</div><div class="shotmap-wrap">
+    ${panel(pH, true,  homeName.toUpperCase()+" SHOTS", pG, pOn, pOff, pBlk, pBox)}
+    ${panel(pA, false, opp.toUpperCase()+" SHOTS", oG, oOn, oOff, oBlk, oBox)}
+  </div>`;
+}
+
+function crossPie(total, succ, unsucc, succPct, label, color){
+  // SVG donut pie: succ=green, unsucc=red, remainder=dark
+  const r=38, cx=50, cy=50, stroke=12;
+  const circ=2*Math.PI*r;
+  const succAngle = total>0 ? (succ/total)*360 : 0;
+  const unsuccAngle = total>0 ? (unsucc/total)*360 : 0;
+
+  function arc(startDeg, sweepDeg, col){
+    if(sweepDeg<=0) return '';
+    const s=startDeg*Math.PI/180, e=(startDeg+sweepDeg)*Math.PI/180;
+    const x1=cx+r*Math.sin(s), y1=cy-r*Math.cos(s);
+    const x2=cx+r*Math.sin(e), y2=cy-r*Math.cos(e);
+    const large=sweepDeg>180?1:0;
+    return `<path d="M${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="butt"/>`;
+  }
+
+  // draw background circle first, then succ, then unsucc
+  const bgArc=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}"/>`;
+  const succArc=arc(0, succAngle, '#4caf50');
+  const unsuccArc=arc(succAngle, unsuccAngle, '#ff5a5a');
+
+  return`<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div style="position:relative;width:90px;height:90px">
+      <svg viewBox="0 0 100 100" style="width:90px;height:90px;transform:rotate(-90deg)">
+        ${bgArc}${succArc}${unsuccArc}
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div style="font-size:18px;font-weight:800;color:${color};line-height:1">${total}</div>
+        <div style="font-size:9px;color:var(--dim)">total</div>
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:${color}">${label}</div>
+    <div style="display:flex;gap:8px;font-size:10px">
+      <span style="color:#4caf50">✓ ${succ}</span>
+      <span style="color:#ff5a5a">✗ ${unsucc}</span>
+    </div>
+    <div style="font-size:11px;color:#4caf50;font-weight:600">${succPct}% succ</div>
+  </div>`;}
+
+function renderAttacking(d){
+  const a=d.team_report.attacking_phase, opp=d.team_report.match.opposition;
+  const {build_the_attack:b,create:c,crosses:cr,high_block:hb,mid_block:mbl,low_block:lb}=a;
+  return`<div class="sec">Attacking Phase</div><div class="atk-grid">
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Build the Attack</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin-bottom:10px">${b.total}</div>
+      <div class="atk-row"><span>Successful</span><span class="green">${b.successful}</span></div>
+      <div class="atk-row"><span>Unsuccessful</span><span class="red">${b.unsuccessful}</span></div>
+      <div class="atk-row"><span>Turnovers Conceded</span><span>${b.turnovers}</span></div>
+      <div class="atk-row"><span>Direct Play</span><span>${b.direct_play}</span></div>
+      <div class="atk-row"><span>Reach Opp Half</span><span>${b.reach_opp_half}</span></div>
+      ${mb(b.succ_pct,b.unsucc_pct)}</div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Create the Attack</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin-bottom:10px">${c.total}</div>
+      <div class="atk-row"><span>Successful</span><span class="green">${c.successful}</span></div>
+      <div class="atk-row"><span>Unsuccessful</span><span class="red">${c.unsuccessful}</span></div>
+      ${mb(c.succ_pct,c.unsucc_pct)}</div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:12px">Crosses</div>
+      <div style="display:flex;gap:12px;justify-content:space-around;align-items:center">
+        ${crossPie(cr.pboro_total, cr.pboro_succ, cr.pboro_unsucc, cr.pboro_succ_pct, "P'boro", "#4a9eff")}
+        ${crossPie(cr.opp_total, cr.opp_succ, cr.opp_unsucc, cr.opp_succ_pct, opp, "#ff5a5a")}
+      </div></div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">High Block / Pressing</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin-bottom:10px">${hb.total}</div>
+      <div class="atk-row"><span>Successful</span><span class="green">${hb.successful}</span></div>
+      <div class="atk-row"><span>Unsuccessful</span><span class="red">${hb.unsuccessful}</span></div>
+      <div class="atk-row"><span>Regain Opp Half</span><span class="blue">${hb.regain_opp_half}</span></div>
+      <div class="atk-row"><span>Force Error</span><span>${hb.force_error}</span></div>
+      ${mb(hb.succ_pct,hb.unsucc_pct)}</div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Mid Block</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin-bottom:10px">${mbl.total}</div>
+      <div class="atk-row"><span>Successful</span><span class="green">${mbl.successful}</span></div>
+      <div class="atk-row"><span>Unsuccessful</span><span class="red">${mbl.unsuccessful}</span></div>
+      ${mb(mbl.succ_pct,mbl.unsucc_pct)}</div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Low Block</div>
+      <div style="font-size:28px;font-weight:800;color:var(--blue);margin-bottom:10px">${lb.total}</div>
+      <div class="atk-row"><span>Successful</span><span class="green">${lb.successful}</span></div>
+      <div class="atk-row"><span>Unsuccessful</span><span class="red">${lb.unsuccessful}</span></div>
+      ${mb(lb.succ_pct,lb.unsucc_pct)}</div>
+  </div>`;}
+
+function renderTransitions(d){
+  const t=d.team_report.transitions;
+  const td = t.to_defence || t.to_defense || {};
+  return`<div class="sec">Transitions</div><div class="trans-grid">
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Transition to Attack</div>
+      <div style="font-size:32px;font-weight:800;color:#4caf50;margin-bottom:10px">${t.to_attack.total}</div>
+      <div class="atk-row"><span>Counter-attack</span><span>${t.to_attack.counter}</span></div>
+      <div class="atk-row"><span>Final 1/3</span><span>${t.to_attack.final_third}</span></div>
+      <div class="atk-row"><span>Middle Area</span><span>${t.to_attack.middle_area}</span></div>
+      <div class="atk-row"><span>Own 1/3</span><span>${t.to_attack.own_third}</span></div></div>
+    <div class="atk-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:8px">Transition to Defence</div>
+      <div style="font-size:32px;font-weight:800;color:#ff5a5a;margin-bottom:10px">${td.total||0}</div>
+      <div class="atk-row"><span>Opp Counter-attack</span><span>${td.opp_counter||0}</span></div>
+      <div class="atk-row"><span>Final 1/3</span><span>${td.final_third||0}</span></div>
+      <div class="atk-row"><span>Middle Area</span><span>${td.middle_area||0}</span></div>
+      <div class="atk-row"><span>Own 1/3</span><span>${td.own_third||0}</span></div></div>
+  </div>`;}
+
+function renderSetPlays(d){
+  const sp=d.team_report.set_plays, opp=d.team_report.match.opposition;
+  function row(h,lbl,a){
+    const t=h+a||1;
+    const hw=Math.round(h/t*100), aw=Math.round(a/t*100);
+    return`<div style="display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center;padding:4px 0">
+      <div style="color:#4a9eff;font-weight:700;font-size:14px;text-align:right">${h}</div>
+      <div>
+        <div style="font-size:11px;color:var(--dim);text-align:center;margin-bottom:3px">${lbl}</div>
+        <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--border)">
+          <div style="width:${hw/2}%;background:#4a9eff;border-radius:3px 0 0 3px"></div>
+          <div style="flex:1"></div>
+          <div style="width:${aw/2}%;background:#ff5a5a;border-radius:0 3px 3px 0"></div>
+        </div>
+      </div>
+      <div style="color:#ff5a5a;font-weight:700;font-size:14px;text-align:left">${a}</div>
+    </div>`;
+  }
+  return`<div class="sec">Set Plays</div><div class="panel">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px">
+      <span style="color:#4a9eff">P'boro</span>
+      <span style="color:#ff5a5a">${opp}</span>
+    </div>
+    ${row(sp.pboro_corners,'Corners',sp.opp_corners)}
+    ${row(sp.pboro_goal_kicks,'Goal Kicks',sp.opp_goal_kicks)}
+    ${row(sp.pboro_throw_ins,'Throw-ins',sp.opp_throw_ins)}
+    ${row(sp.pboro_free_kicks,'Free Kicks',sp.opp_free_kicks)}
+    ${row(sp.pboro_throw_in_final_third,'Throw-in to Final 1/3',sp.opp_throw_in_final_third)}
+    ${row(sp.pboro_free_kick_final_third,'Free Kick in Final 1/3',sp.opp_free_kick_final_third)}
+  </div>`;}
+
+
+function renderAttackingStats(d){
+  const st=d.team_report.attacking_stats, ps=st.passing, du=st.duels, df=st.defending;
+  function pRow(lbl,tot,comp,p){const c=p>=70?'#4caf50':p>=50?'#ffa726':'#ff5a5a';
+    return`<div class="stat-row"><span style="color:var(--dim)">${lbl}</span><span style="display:flex;gap:8px;align-items:center"><b>${tot}</b><span style="color:var(--blue)">${comp} comp</span><span style="color:${c}">${Math.round(p)}%</span></span></div>`;}
+  function dRow(lbl,tot,won,p){const c=p>=60?'#4caf50':p>=40?'#ffa726':'#ff5a5a';
+    return`<div class="stat-row"><span style="color:var(--dim)">${lbl}</span><span style="display:flex;gap:8px;align-items:center"><b>${tot}</b><span style="color:var(--blue)">${won} won</span><span style="color:${c}">${Math.round(p)}%</span></span></div>`;}
+  function defRow(lbl,val,col='var(--blue)'){
+    return`<div class="stat-row"><span style="color:var(--dim)">${lbl}</span><span style="font-weight:700;color:${col}">${val}</span></div>`;}
+  const passBarW=Math.round(ps.comp_pct);
+  return`<div class="sec">Attacking Stats (from Individual Data)</div><div class="stats-grid">
+    <div class="stats-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Passing</div>
+      ${pRow('Total Passes',ps.total,ps.comp,ps.comp_pct)}
+      ${pRow('Forward Passes',ps.fwd,ps.fwd_comp,ps.fwd_pct)}
+      ${pRow('Backward Passes',ps.bwd,ps.bwd_comp,ps.bwd_pct)}
+      ${pRow('Lateral Passes',ps.lat,ps.lat_comp,ps.lat_pct)}
+      ${pRow('Long Passes',ps.lng,ps.lng_comp,ps.lng_pct)}
+      ${pRow('Through Passes',ps.thru,ps.thru_comp,ps.thru_pct)}
+      <div style="height:5px;border-radius:3px;overflow:hidden;background:var(--border);margin-top:10px"><div style="width:${passBarW}%;height:100%;background:#4caf50;border-radius:3px"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:3px"><span style="color:#4caf50">${passBarW}% pass accuracy</span><span style="color:#ff5a5a">${100-passBarW}% incomplete</span></div>
+    </div>
+    <div class="stats-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Duels</div>
+      ${dRow('Aerial Duels',du.aerial,du.aerial_won,du.aerial_pct)}
+      ${dRow('Ground Duels',du.ground,du.ground_won,du.ground_pct)}
+      ${dRow('Offensive Duels',du.offensive,du.offensive_won,du.offensive_pct)}
+      ${dRow('1v1 Attack',du.v1_att,du.v1_att_won,du.v1_att_pct)}
+      ${dRow('1v1 Defence',du.v1_def,du.v1_def_won,du.v1_def_pct)}
+      ${dRow('2nd Ball',du.second_ball,du.second_ball_won,du.second_ball_pct)}
+    </div>
+    <div class="stats-card"><div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Defending Stats</div>
+      ${defRow('Recovery',df.recovery,'var(--blue)')}
+      ${defRow('Interception',df.interception,'var(--blue)')}
+      ${defRow('Clearance',df.clearance,'var(--blue)')}
+      ${defRow('Blocked Shots',df.blocked_shots,'var(--blue)')}
+      ${defRow('Missed Man-marking',df.missed_marking,'var(--red)')}
+      ${defRow('Fouls Committed',df.fouls,'var(--red)')}
+      ${defRow('Fouls Won',df.fouls_won,'var(--green)')}
+    </div></div>`;}
+
+function renderBallLost(d){
+  const bl=d.team_report.ball_lost;
+  const tot=bl.total||1;
+  const ownP=Math.round(bl.own/tot*100), midP=Math.round(bl.middle/tot*100), finP=Math.round(bl.final/tot*100);
+  const ktot=(bl.kept+bl.total)||1;
+  const kP=Math.round(bl.kept/ktot*100);
+
+  function zc(p){ return p>=50?{b:'#e74c3c',t:'#e74c3c'}: p>=25?{b:'#ffa726',t:'#ffa726'}: {b:'#4caf50',t:'#4caf50'}; }
+  const oc=zc(ownP), mc=zc(midP), fc=zc(finP);
+
+  const pitchSVG = `<svg viewBox="0 0 300 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;border-radius:4px">
+    <rect width="300" height="155" fill="#1e4d28"/>
+    <rect x="4" y="4" width="292" height="147" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+    <line x1="150" y1="4" x2="150" y2="151" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+    <circle cx="150" cy="77" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+    <circle cx="150" cy="77" r="1.5" fill="rgba(255,255,255,.5)"/>
+    <rect x="4" y="36" width="44" height="83" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+    <rect x="4" y="53" width="18" height="49" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>
+    <rect x="0" y="63" width="5" height="29" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+    <circle cx="33" cy="77" r="1.5" fill="rgba(255,255,255,.5)"/>
+    <path d="M48 36 A22 22 0 0 1 48 119" fill="none" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
+    <rect x="252" y="36" width="44" height="83" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+    <rect x="278" y="53" width="18" height="49" fill="none" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>
+    <rect x="295" y="63" width="5" height="29" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+    <circle cx="267" cy="77" r="1.5" fill="rgba(255,255,255,.5)"/>
+    <path d="M252 36 A22 22 0 0 0 252 119" fill="none" stroke="rgba(255,255,255,.15)" stroke-width=".8"/>
+    <line x1="100" y1="4" x2="100" y2="151" stroke="rgba(255,255,255,.22)" stroke-width=".8" stroke-dasharray="5,3"/>
+    <line x1="200" y1="4" x2="200" y2="151" stroke="rgba(255,255,255,.22)" stroke-width=".8" stroke-dasharray="5,3"/>
+    <text x="52" y="18" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="7.5" font-family="sans-serif" font-weight="600" letter-spacing="1">OWN 1/3</text>
+    <text x="150" y="18" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="7.5" font-family="sans-serif" font-weight="600" letter-spacing="1">MIDDLE 1/3</text>
+    <text x="248" y="18" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="7.5" font-family="sans-serif" font-weight="600" letter-spacing="1">FINAL 1/3</text>
+    <circle cx="52" cy="77" r="24" fill="rgba(0,0,0,.2)" stroke="${oc.b}" stroke-width="2"/>
+    <text x="52" y="71" text-anchor="middle" fill="${oc.t}" font-size="20" font-weight="bold" font-family="sans-serif">${bl.own}</text>
+    <text x="52" y="83" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="7" font-family="sans-serif">lost</text>
+    <text x="52" y="93" text-anchor="middle" fill="${oc.t}" font-size="8.5" font-family="sans-serif" font-weight="600">${ownP}%</text>
+    <circle cx="150" cy="77" r="24" fill="rgba(0,0,0,.2)" stroke="${mc.b}" stroke-width="2"/>
+    <text x="150" y="71" text-anchor="middle" fill="${mc.t}" font-size="20" font-weight="bold" font-family="sans-serif">${bl.middle}</text>
+    <text x="150" y="83" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="7" font-family="sans-serif">lost</text>
+    <text x="150" y="93" text-anchor="middle" fill="${mc.t}" font-size="8.5" font-family="sans-serif" font-weight="600">${midP}%</text>
+    <circle cx="248" cy="77" r="24" fill="rgba(0,0,0,.2)" stroke="${fc.b}" stroke-width="2"/>
+    <text x="248" y="71" text-anchor="middle" fill="${fc.t}" font-size="20" font-weight="bold" font-family="sans-serif">${bl.final}</text>
+    <text x="248" y="83" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="7" font-family="sans-serif">lost</text>
+    <text x="248" y="93" text-anchor="middle" fill="${fc.t}" font-size="8.5" font-family="sans-serif" font-weight="600">${finP}%</text>
+  </svg>`;
+
+  return `<div class="sec">Ball Lost by Zone</div>
+  <div class="ball-lost-wrap">
+    <div class="panel" style="padding:8px;overflow:hidden">${pitchSVG}</div>
+    <div class="panel">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">Ball Retention</div>
+      <div class="ret-row"><span style="color:var(--dim)">Total Ball Lost</span><span style="font-weight:700;color:#ff5a5a">${bl.total}</span></div>
+      <div class="ret-row"><span style="color:var(--dim)">Final 1/3</span><span style="font-weight:700"><span style="color:#ff5a5a">${bl.final}</span> <span style="color:var(--dim);font-size:11px">(${finP}%)</span></span></div>
+      <div class="ret-row"><span style="color:var(--dim)">Middle 1/3</span><span style="font-weight:700"><span style="color:#ffa726">${bl.middle}</span> <span style="color:var(--dim);font-size:11px">(${midP}%)</span></span></div>
+      <div class="ret-row"><span style="color:var(--dim)">Own 1/3</span><span style="font-weight:700"><span style="color:#4caf50">${bl.own}</span> <span style="color:var(--dim);font-size:11px">(${ownP}%)</span></span></div>
+      <div class="ret-row" style="margin-top:4px"><span style="color:var(--dim)">Ball Kept</span><span style="font-weight:700;color:#4caf50">${bl.kept}</span></div>
+      <div style="height:7px;border-radius:4px;overflow:hidden;background:var(--border);margin-top:10px">
+        <div style="width:${kP}%;height:100%;background:#4caf50;border-radius:4px"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;margin-top:4px">
+        <span style="color:#4caf50">${kP}% kept</span><span style="color:#ff5a5a">${100-kP}% lost</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── 페이지 탭 (Team Report / Individual Report) ──
+let _globalData=null, _currentHalf='full_time', _currentPage='team', _currentPlayer=null;
+
+function renderPageTabs(){
+  const tabs=[['team','📊 Team Report'],['individual','👤 Individual Report']];
+  return '<div class="tabs-wrap" style="border-bottom:2px solid var(--border)"><div style="display:flex;gap:0;max-width:1400px;margin:0 auto;padding:0 24px">'+
+    tabs.map(function(t){
+      const active=_currentPage===t[0];
+      return '<div onclick="switchPage(\''+t[0]+'\')" style="padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid '+(active?'var(--blue)':'transparent')+';color:'+(active?'var(--blue)':'var(--dim)')+';transition:all .15s;margin-bottom:-2px">'+t[1]+'</div>';
+    }).join('')+
+  '</div></div>';}
+
+function renderHalfTabs(){
+  const tabs=[['full_time','Full Time'],['1st_half','1st Half'],['2nd_half','2nd Half']];
+  return '<div class="tabs-wrap"><div style="display:flex;gap:0;max-width:1400px;margin:0 auto;padding:0 24px">'+
+    tabs.map(function(t){
+      const active=_currentHalf===t[0];
+      return '<div onclick="switchHalf(\''+t[0]+'\')" style="padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid '+(active?'var(--blue)':'transparent')+';color:'+(active?'var(--blue)':'var(--dim)')+';transition:all .15s">'+t[1]+'</div>';
+    }).join('')+
+  '</div></div>';}
+
+function switchPage(page){
+  _currentPage=page;
+  if(page==='individual' && !_currentPlayer){
+    const players=_globalData&&_globalData.players&&_globalData.players.full_time;
+    if(players) _currentPlayer=Object.keys(players)[0];
+  }
+  _render(_globalData);}
+
+function switchHalf(half){
+  _currentHalf=half;
+  _render(_globalData);}
+
+function switchPlayer(name){
+  _currentPlayer=name;
+  _render(_globalData);}
+
+// ── INDIVIDUAL REPORT ──
+// 포지션 매핑 (파일명에 포함되지 않으므로 이벤트 패턴으로 추정, 수동 오버라이드 가능)
+const POSITION_MAP = {};  // 예: {'S.Miljkovic': 'CM'} — update.py에서 채워짐
+
+function renderIndividual(d){
+  const players = d.players;
+  if(!players || !players.full_time)
+    return '<div class="content"><div class="panel" style="text-align:center;padding:40px;color:var(--dim)">선수 데이터가 없습니다. update.py를 다시 실행하세요.</div></div>';
+
+  const halfKey = _currentHalf;
+  const playerData = players[halfKey] || players.full_time;
+  const playerNames = Object.keys(players.full_time||{}).sort();
+  if(!_currentPlayer || !playerData[_currentPlayer]) _currentPlayer = playerNames[0];
+  const p = playerData[_currentPlayer];
+  if(!p) return '<div class="content"><div class="panel" style="padding:40px;color:var(--dim)">데이터 없음</div></div>';
+
+  const ip = p.in_possession, br = p.ball_retention, oop = p.out_of_possession, gk = p.gk||{};
+  const pos = (d.positions && d.positions[_currentPlayer]) || '';
+  const positivePct = (p.positive + p.negative) > 0 ? Math.round(p.positive / (p.positive + p.negative) * 100) : 0;
+  const ppColor = p.ball_retention.pass_pct >= 75 ? '#4caf50' : p.ball_retention.pass_pct >= 55 ? '#ffa726' : '#ff5a5a';
+
+  function bar(label, val, max, color){
+    color = color || 'var(--blue)';
+    const w = max > 0 ? Math.min(Math.round(val/max*100), 100) : 0;
+    return '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border)">'+
+      '<span style="color:var(--dim);font-size:11px;width:140px;flex-shrink:0">'+label+'</span>'+
+      '<div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden">'+
+        '<div style="width:'+w+'%;height:100%;background:'+color+';border-radius:3px;transition:width .3s"></div>'+
+      '</div>'+
+      '<span style="font-weight:700;font-size:12px;color:'+color+';width:28px;text-align:right">'+val+'</span>'+
+    '</div>';
+  }
+
+  function section(title, content){
+    return '<div class="panel" style="margin-bottom:12px">'+
+      '<div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;margin-bottom:10px">'+title+'</div>'+
+      content+
+    '</div>';}
+
+  // 선수 목록
+  const playerListHtml = playerNames.map(function(name){
+    const active = name === _currentPlayer;
+    const pd = players.full_time[name] || {};
+    const ppos = (d.positions && d.positions[name]) || '';
+    const initials = name.split('.').map(function(s){return s[0]||'';}).join('').toUpperCase().slice(0,2);
+    const ppct = pd.ball_retention ? pd.ball_retention.pass_pct : 0;
+    const pc = ppct >= 75 ? '#4caf50' : ppct >= 55 ? '#ffa726' : '#ff5a5a';
+    return '<div onclick="switchPlayer(this.dataset.name)" data-name="'+name+'" '+ 'style="display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;'+ 'border-radius:6px;background:'+(active?'rgba(74,158,255,.12)':'transparent')+';border-left:3px solid '+(active?'var(--blue)':'transparent')+'">'+
+      '<div style="width:34px;height:34px;border-radius:50%;background:'+(active?'var(--blue)':'var(--border)')+';display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">'+initials+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div style="font-size:12px;font-weight:600;color:'+(active?'var(--blue)':'var(--text)')+'">'+name+'</div>'+
+        '<div style="display:flex;gap:6px;margin-top:2px">'+
+          (ppos ? '<span style="font-size:9px;background:var(--border);color:var(--dim);padding:1px 5px;border-radius:3px">'+ppos+'</span>' : '')+
+          '<span style="font-size:9px;color:'+pc+'">'+ppct+'% pass</span>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  // 선수 상세 — 오른쪽 메인
+  const detailHtml =
+    // 헤더
+    '<div class="panel" style="margin-bottom:12px">'+
+      '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">'+
+        '<div style="width:56px;height:56px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0">'+
+          (_currentPlayer||'').split('.').map(function(s){return s[0]||'';}).join('').toUpperCase().slice(0,2)+
+        '</div>'+
+        '<div>'+
+          '<div style="font-size:20px;font-weight:800;color:var(--blue)">'+(_currentPlayer||'')+'</div>'+
+          '<div style="display:flex;gap:8px;margin-top:3px;align-items:center">'+
+            (pos ? '<span style="font-size:11px;background:rgba(74,158,255,.15);color:var(--blue);padding:2px 8px;border-radius:4px;font-weight:600">'+pos+'</span>' : '')+
+            '<span style="color:var(--dim);font-size:12px">'+p.events+' events · '+p.duration_min+' min</span>'+
+          '</div>'+
+        '</div>'+
+        '<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">'+
+          '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:#4caf50">'+p.positive+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">+</div>'+
+          '</div>'+
+          '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:#ff5a5a">'+p.negative+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">-</div>'+
+          '</div>'+
+          '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:#ffa726">'+p.crit_pos+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Crit+</div>'+
+          '</div>'+
+          '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:var(--dim)">'+p.crit_neg+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Crit-</div>'+
+          '</div>'+
+          '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:'+(positivePct>=60?'#4caf50':positivePct>=45?'#ffa726':'#ff5a5a')+'">'+positivePct+'%</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Succ</div>'+
+          '</div>'+
+          (p.goals ? '<div style="text-align:center;background:rgba(76,175,80,.15);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:#4caf50">'+p.goals+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Goal</div>'+
+          '</div>' : '')+
+          (p.assists ? '<div style="text-align:center;background:rgba(74,158,255,.15);border-radius:8px;padding:8px 14px;min-width:60px">'+
+            '<div style="font-size:22px;font-weight:800;color:var(--blue)">'+p.assists+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Assist</div>'+
+          '</div>' : '')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    // Pass % 큰 배너
+    '<div class="panel" style="margin-bottom:12px;background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%)">'+
+      '<div style="display:flex;align-items:center;gap:20px">'+
+        '<div style="text-align:center">'+
+          '<div style="font-size:42px;font-weight:900;color:'+ppColor+';line-height:1">'+br.pass_pct+'%</div>'+
+          '<div style="font-size:11px;color:var(--dim)">Pass Accuracy</div>'+
+        '</div>'+
+        '<div style="flex:1">'+
+          '<div style="height:10px;border-radius:5px;overflow:hidden;background:var(--border);margin-bottom:6px">'+
+            '<div style="width:'+br.pass_pct+'%;height:100%;background:'+ppColor+';border-radius:5px;transition:width .4s"></div>'+
+          '</div>'+
+          '<div style="display:flex;justify-content:space-between;font-size:11px">'+
+            '<span style="color:#4caf50">✓ '+br.pass_completed+' completed</span>'+
+            '<span style="color:var(--dim)">Total: '+br.pass_total+'</span>'+
+            '<span style="color:#ff5a5a">✗ '+br.pass_uncompleted+' incomplete</span>'+
+          '</div>'+
+        '</div>'+
+        '<div style="display:flex;gap:16px">'+
+          '<div style="text-align:center">'+
+            '<div style="font-size:20px;font-weight:800;color:var(--blue)">'+br.ball_kept_pct+'%</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Ball Kept</div>'+
+          '</div>'+
+          '<div style="text-align:center">'+
+            '<div style="font-size:20px;font-weight:800;color:#ff5a5a">'+br.lost_possession+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">Ball Lost</div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    // 3컬럼 스탯
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">'+
+      // In Possession
+      section('In Possession — Passing',
+        bar('Forward Pass',    ip.forward_pass,   20, 'var(--blue)')+
+        bar('Backward Pass',   ip.backward_pass,  20, 'var(--dim)')+
+        bar('Lateral Pass',    ip.lateral_pass,   20, 'var(--dim)')+
+        bar('Long Kick',       ip.long_kick,       15, 'var(--dim)')+
+        bar('Diagonal Pass',   ip.diagonal_pass,   10, 'var(--dim)')+
+        bar('Through Pass',    ip.through_pass,    10, 'var(--blue)')+
+        bar('Cross',           ip.cross,           10, '#4a9eff')+
+        bar('Corner Kick',     ip.corner_kick,      5, '#4a9eff')+
+        bar('Free Kick',       ip.free_kick,        5, '#4a9eff')
+      )+
+      // In Possession — Actions
+      section('In Possession — Actions',
+        bar('1v1 Attack',      ip.v1_attack,       15, '#ffa726')+
+        bar('Offensive Duel',  ip.offensive_duel,  15, '#ffa726')+
+        bar('Acceleration',    ip.acceleration,    10, '#4caf50')+
+        bar('Balls in Behind', ip.balls_behind,    10, 'var(--blue)')+
+        bar('Runs in Behind',  ip.runs_behind,     10, 'var(--blue)')+
+        bar('Move into Pocket',ip.move_pocket,     10, 'var(--dim)')+
+        bar('Back to Goal',    ip.back_to_goal,    10, 'var(--dim)')+
+        bar('Wide Area',       ip.wide_area,        5, 'var(--dim)')+
+        bar('Touches in Box',  ip.touches_box,     10, '#ffa726')+
+        bar('Shots On Target', ip.shots_on,         5, '#4caf50')+
+        bar('Shots Off Target',ip.shots_off,        5, '#ff5a5a')
+      )+
+      // Out of Possession
+      section('Out of Possession',
+        bar('Ground Duel',     oop.ground_duel,    15, 'var(--blue)')+
+        bar('Aerial Duel',     oop.aerial_duel,    10, 'var(--blue)')+
+        bar('1v1 Defence',     oop.v1_defense,     15, '#ffa726')+
+        bar('Interception',    oop.interception,   10, '#4caf50')+
+        bar('Recovery',        oop.recovery,       10, '#4caf50')+
+        bar('Clearance',       oop.clearance,       8, 'var(--blue)')+
+        bar('Tackles',         oop.tackles,         5, '#ffa726')+
+        bar('Stop Cross',      oop.stop_cross,      8, 'var(--blue)')+
+        bar('Man-marking',     oop.man_marking,     8, 'var(--dim)')+
+        bar('2nd Ball',        oop.second_ball,     5, 'var(--dim)')+
+        bar('Blocked Shots',   oop.blocked_shots,   5, 'var(--blue)')+
+        bar('Won Fouls',       oop.won_fouls,       8, '#4caf50')+
+        bar('Fouls',           oop.fouls,           5, '#ff5a5a')
+      )+
+    '</div>'+
+
+    // Ball Lost by Zone
+    section('Ball Lost by Zone',
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">'+
+        ['Own 1/3','Middle 1/3','Final 1/3'].map(function(zone,i){
+          const vals=[br.lost_own_third, br.lost_middle_third, br.lost_final_third];
+          const v=vals[i];
+          const c=i===2?'#ff5a5a':i===1?'#ffa726':'#4caf50';
+          return '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:12px">'+
+            '<div style="font-size:28px;font-weight:800;color:'+c+'">'+v+'</div>'+
+            '<div style="font-size:11px;color:var(--dim)">lost in '+zone+'</div>'+
+          '</div>';
+        }).join('')+
+      '</div>'
+    )+
+
+    // GK Stats (있을 때만)
+    ((gk.saves||gk.conceded||gk.defend_space) ? section('GK Stats',
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+
+        [['Saves',gk.saves,'#4caf50'],['Conceded',gk.conceded,'#ff5a5a'],
+         ['Defend Space',gk.defend_space,'var(--blue)'],['Defend Line',gk.defend_line,'var(--blue)'],
+         ['Counter Kick',gk.counter_kick,'var(--dim)'],['1v1',gk.v1,'#ffa726'],
+         ['On Target Faced',gk.on_target_faced,'#ff5a5a'],['Off Target',gk.off_target,'var(--dim)']].map(function(x){
+          return '<div style="text-align:center;background:var(--panel2);border-radius:8px;padding:10px">'+
+            '<div style="font-size:22px;font-weight:800;color:'+x[2]+'">'+x[1]+'</div>'+
+            '<div style="font-size:10px;color:var(--dim)">'+x[0]+'</div>'+
+          '</div>';
+        }).join('')+
+      '</div>'
+    ) : '');
+
+  return '<div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:20px 24px;max-width:1400px;margin:0 auto">'+
+    '<div>'+
+      '<div class="panel" style="padding:8px;max-height:calc(100vh - 200px);overflow-y:auto;position:sticky;top:0">'+
+        '<div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--xs);text-transform:uppercase;padding:6px 12px 8px">Players</div>'+
+        playerListHtml+
+      '</div>'+
+    '</div>'+
+    '<div>'+detailHtml+'</div>'+
+  '</div>';
+}
+
+function _render(d){
+  const app=$('app');
+  app.innerHTML=renderHeader(d)+renderPageTabs()+renderHalfTabs()+
+    (_currentPage==='individual' ? renderIndividual(d) :
+      '<div class="content">'+
+      renderPossession(d)+renderFinal3(d)+renderShotDetails(d)+renderShotMap(d)+
+      renderAttacking(d)+renderTransitions(d)+renderSetPlays(d)+
+      renderAttackingStats(d)+renderBallLost(d)+
+      '<div style="height:40px"></div></div>');
+  // team half 전환 시 데이터 갱신
+  if(_currentPage==='team'){
+    const half=_currentHalf;
+    const tr=d.halves&&d.halves[half]||d.team_report;
+    const filter={'1st_half':'1st Half','2nd_half':'2nd Half','full_time':null}[half];
+    const shots=filter?(d.shot_map||[]).filter(function(s){return s.half===filter;}):(d.shot_map||[]);
+    const nd={...d, team_report:tr, shot_map:shots};
+    app.innerHTML=renderHeader(nd)+renderPageTabs()+renderHalfTabs()+
+      '<div class="content">'+
+      renderPossession(nd)+renderFinal3(nd)+renderShotDetails(nd)+renderShotMap(nd)+
+      renderAttacking(nd)+renderTransitions(nd)+renderSetPlays(nd)+
+      renderAttackingStats(nd)+renderBallLost(nd)+
+      '<div style="height:40px"></div></div>';
+  }}
+async function init(){
+  try{
+    const d = {"team_report": {"match": {"opposition": "QPR", "date": "11 Apr 2026", "age_group": "16s", "venue": "Home", "competition": "Friendly", "formation": "1-3-5-2", "result": "L", "goal_scored": 1, "goal_conceded": 2, "play_time_min": 85.2, "home_team": "16s Peterborough"}, "possession": {"pboro_pct": 47.4, "opp_pct": 52.6, "pboro_min": 23.2, "opp_min": 25.8, "ball_in_play_min": 49.0}, "final_third": {"pboro_total": 43, "opp_total": 45, "pboro_open_play": 26, "opp_open_play": 28, "pboro_throw_in": 9, "opp_throw_in": 5, "pboro_transition": 8, "opp_transition": 12}, "touches_box": {"pboro": 8, "opp": 17}, "shots": {"pboro": {"total": 11, "on_target": 4, "off_target": 7, "blocked": 0, "in_box": 6, "on_target_pct": 36.4, "off_target_pct": 63.6}, "opp": {"total": 10, "on_target": 7, "off_target": 0, "blocked": 3, "in_box": 10, "on_target_pct": 70.0, "blocked_pct": 30.0}, "pboro_chances": 13, "opp_chances": 11}, "shot_chances": {"pboro_open_play": 8, "opp_open_play": 7, "pboro_transition": 2, "opp_transition": 3, "pboro_set_play": 1, "opp_set_play": 1, "pboro_restart": 1, "opp_restart": 0, "pboro_cross": 5, "opp_cross": 3, "pboro_counter": 1, "opp_counter": 1, "pboro_through": 2, "opp_through": 3}, "attacking_phase": {"build_the_attack": {"total": 27, "successful": 16, "unsuccessful": 11, "turnovers": 7, "direct_play": 10, "reach_opp_half": 13, "succ_pct": 59.3, "unsucc_pct": 40.7}, "create": {"total": 18, "successful": 8, "unsuccessful": 10, "succ_pct": 44.4, "unsucc_pct": 55.6}, "crosses": {"pboro_total": 7, "pboro_succ": 4, "pboro_unsucc": 3, "pboro_succ_pct": 57.1, "opp_total": 16, "opp_succ": 2, "opp_unsucc": 14, "opp_succ_pct": 12.5}, "high_block": {"total": 18, "successful": 11, "unsuccessful": 7, "regain_opp_half": 2, "force_error": 1, "succ_pct": 61.1, "unsucc_pct": 38.9}, "mid_block": {"total": 10, "successful": 6, "unsuccessful": 4, "succ_pct": 60.0, "unsucc_pct": 40.0}, "low_block": {"total": 3, "successful": 3, "unsuccessful": 0, "succ_pct": 100.0, "unsucc_pct": 0.0}}, "transitions": {"to_attack": {"total": 60, "counter": 2, "final_third": 8, "middle_area": 20, "own_third": 32}, "to_defence": {"total": 76, "opp_counter": 3, "final_third": 35, "middle_area": 29, "own_third": 12}}, "set_plays": {"pboro_corners": 5, "opp_corners": 6, "pboro_goal_kicks": 3, "opp_goal_kicks": 9, "pboro_throw_ins": 21, "opp_throw_ins": 19, "pboro_free_kicks": 19, "opp_free_kicks": 6, "pboro_throw_in_final_third": 9, "opp_throw_in_final_third": 5, "pboro_free_kick_final_third": 1, "opp_free_kick_final_third": 4}, "attacking_stats": {"passing": {"total": 246, "comp": 192, "comp_pct": 78.0, "fwd": 135, "fwd_comp": 91, "fwd_pct": 67.4, "bwd": 52, "bwd_comp": 51, "bwd_pct": 98.1, "lat": 51, "lat_comp": 48, "lat_pct": 94.1, "lng": 40, "lng_comp": 16, "lng_pct": 40.0, "thru": 10, "thru_comp": 5, "thru_pct": 50.0}, "duels": {"aerial": 14, "aerial_won": 9, "aerial_pct": 64.3, "ground": 82, "ground_won": 42, "ground_pct": 51.2, "offensive": 31, "offensive_won": 18, "offensive_pct": 58.1, "v1_att": 34, "v1_att_won": 25, "v1_att_pct": 73.5, "v1_def": 26, "v1_def_won": 9, "v1_def_pct": 34.6, "second_ball": 5, "second_ball_won": 2, "second_ball_pct": 40.0}, "defending": {"recovery": 17, "interception": 24, "clearance": 15, "blocked_shots": 3, "missed_marking": 5, "fouls": 17, "fouls_won": 13}}, "ball_lost": {"total": 44, "final": 22, "middle": 12, "own": 10, "kept": 68}}, "halves": {"1st_half": {"match": {"opposition": "QPR", "date": "11 Apr 2026", "age_group": "16s", "venue": "Home", "competition": "Friendly", "formation": "1-3-5-2", "result": "D", "goal_scored": 1, "goal_conceded": 1, "play_time_min": 41.7, "home_team": "16s Peterborough"}, "possession": {"pboro_pct": 48.4, "opp_pct": 51.6, "pboro_min": 11.9, "opp_min": 12.7, "ball_in_play_min": 24.2}, "final_third": {"pboro_total": 18, "opp_total": 23, "pboro_open_play": 12, "opp_open_play": 13, "pboro_throw_in": 4, "opp_throw_in": 3, "pboro_transition": 2, "opp_transition": 7}, "touches_box": {"pboro": 5, "opp": 8}, "shots": {"pboro": {"total": 5, "on_target": 2, "off_target": 3, "blocked": 0, "in_box": 4, "on_target_pct": 40.0, "off_target_pct": 60.0}, "opp": {"total": 6, "on_target": 4, "off_target": 0, "blocked": 2, "in_box": 6, "on_target_pct": 66.7, "blocked_pct": 33.3}, "pboro_chances": 6, "opp_chances": 6}, "shot_chances": {"pboro_open_play": 4, "opp_open_play": 3, "pboro_transition": 1, "opp_transition": 2, "pboro_set_play": 0, "opp_set_play": 1, "pboro_restart": 1, "opp_restart": 0, "pboro_cross": 3, "opp_cross": 1, "pboro_counter": 1, "opp_counter": 1, "pboro_through": 2, "opp_through": 1}, "attacking_phase": {"build_the_attack": {"total": 16, "successful": 9, "unsuccessful": 7, "turnovers": 4, "direct_play": 5, "reach_opp_half": 7, "succ_pct": 56.2, "unsucc_pct": 43.8}, "create": {"total": 10, "successful": 6, "unsuccessful": 4, "succ_pct": 60.0, "unsucc_pct": 40.0}, "crosses": {"pboro_total": 4, "pboro_succ": 2, "pboro_unsucc": 2, "pboro_succ_pct": 50.0, "opp_total": 7, "opp_succ": 1, "opp_unsucc": 6, "opp_succ_pct": 14.3}, "high_block": {"total": 8, "successful": 4, "unsuccessful": 4, "regain_opp_half": 2, "force_error": 0, "succ_pct": 50.0, "unsucc_pct": 50.0}, "mid_block": {"total": 7, "successful": 4, "unsuccessful": 3, "succ_pct": 57.1, "unsucc_pct": 42.9}, "low_block": {"total": 1, "successful": 1, "unsuccessful": 0, "succ_pct": 100.0, "unsucc_pct": 0.0}}, "transitions": {"to_attack": {"total": 28, "counter": 2, "final_third": 2, "middle_area": 11, "own_third": 15}, "to_defence": {"total": 37, "opp_counter": 2, "final_third": 18, "middle_area": 12, "own_third": 7}}, "set_plays": {"pboro_corners": 0, "opp_corners": 4, "pboro_goal_kicks": 3, "opp_goal_kicks": 3, "pboro_throw_ins": 12, "opp_throw_ins": 9, "pboro_free_kicks": 7, "opp_free_kicks": 1, "pboro_throw_in_final_third": 4, "opp_throw_in_final_third": 3, "pboro_free_kick_final_third": 0, "opp_free_kick_final_third": 1}, "attacking_stats": {"passing": {"total": 133, "comp": 106, "comp_pct": 79.7, "fwd": 65, "fwd_comp": 44, "fwd_pct": 67.7, "bwd": 30, "bwd_comp": 29, "bwd_pct": 96.7, "lat": 33, "lat_comp": 31, "lat_pct": 93.9, "lng": 16, "lng_comp": 5, "lng_pct": 31.2, "thru": 4, "thru_comp": 3, "thru_pct": 75.0}, "duels": {"aerial": 6, "aerial_won": 2, "aerial_pct": 33.3, "ground": 41, "ground_won": 16, "ground_pct": 39.0, "offensive": 16, "offensive_won": 10, "offensive_pct": 62.5, "v1_att": 22, "v1_att_won": 15, "v1_att_pct": 68.2, "v1_def": 10, "v1_def_won": 5, "v1_def_pct": 50.0, "second_ball": 2, "second_ball_won": 2, "second_ball_pct": 100.0}, "defending": {"recovery": 10, "interception": 12, "clearance": 7, "blocked_shots": 2, "missed_marking": 2, "fouls": 5, "fouls_won": 4}}, "ball_lost": {"total": 19, "final": 12, "middle": 3, "own": 4, "kept": 40}}, "2nd_half": {"match": {"opposition": "QPR", "date": "11 Apr 2026", "age_group": "16s", "venue": "Home", "competition": "Friendly", "formation": "1-3-5-2", "result": "L", "goal_scored": 0, "goal_conceded": 1, "play_time_min": 43.6, "home_team": "16s Peterborough"}, "possession": {"pboro_pct": 46.4, "opp_pct": 53.6, "pboro_min": 11.3, "opp_min": 13.1, "ball_in_play_min": 24.8}, "final_third": {"pboro_total": 25, "opp_total": 22, "pboro_open_play": 14, "opp_open_play": 15, "pboro_throw_in": 5, "opp_throw_in": 2, "pboro_transition": 6, "opp_transition": 5}, "touches_box": {"pboro": 3, "opp": 9}, "shots": {"pboro": {"total": 6, "on_target": 2, "off_target": 4, "blocked": 0, "in_box": 2, "on_target_pct": 33.3, "off_target_pct": 66.7}, "opp": {"total": 4, "on_target": 3, "off_target": 0, "blocked": 1, "in_box": 4, "on_target_pct": 75.0, "blocked_pct": 25.0}, "pboro_chances": 7, "opp_chances": 5}, "shot_chances": {"pboro_open_play": 4, "opp_open_play": 4, "pboro_transition": 1, "opp_transition": 1, "pboro_set_play": 1, "opp_set_play": 0, "pboro_restart": 0, "opp_restart": 0, "pboro_cross": 2, "opp_cross": 2, "pboro_counter": 0, "opp_counter": 0, "pboro_through": 0, "opp_through": 2}, "attacking_phase": {"build_the_attack": {"total": 11, "successful": 7, "unsuccessful": 4, "turnovers": 3, "direct_play": 5, "reach_opp_half": 6, "succ_pct": 63.6, "unsucc_pct": 36.4}, "create": {"total": 8, "successful": 2, "unsuccessful": 6, "succ_pct": 25.0, "unsucc_pct": 75.0}, "crosses": {"pboro_total": 3, "pboro_succ": 2, "pboro_unsucc": 1, "pboro_succ_pct": 66.7, "opp_total": 9, "opp_succ": 1, "opp_unsucc": 8, "opp_succ_pct": 11.1}, "high_block": {"total": 10, "successful": 7, "unsuccessful": 3, "regain_opp_half": 0, "force_error": 1, "succ_pct": 70.0, "unsucc_pct": 30.0}, "mid_block": {"total": 3, "successful": 2, "unsuccessful": 1, "succ_pct": 66.7, "unsucc_pct": 33.3}, "low_block": {"total": 2, "successful": 2, "unsuccessful": 0, "succ_pct": 100.0, "unsucc_pct": 0.0}}, "transitions": {"to_attack": {"total": 32, "counter": 0, "final_third": 6, "middle_area": 9, "own_third": 17}, "to_defence": {"total": 39, "opp_counter": 1, "final_third": 17, "middle_area": 17, "own_third": 5}}, "set_plays": {"pboro_corners": 5, "opp_corners": 2, "pboro_goal_kicks": 0, "opp_goal_kicks": 6, "pboro_throw_ins": 9, "opp_throw_ins": 10, "pboro_free_kicks": 12, "opp_free_kicks": 5, "pboro_throw_in_final_third": 5, "opp_throw_in_final_third": 2, "pboro_free_kick_final_third": 1, "opp_free_kick_final_third": 3}, "attacking_stats": {"passing": {"total": 113, "comp": 86, "comp_pct": 76.1, "fwd": 70, "fwd_comp": 47, "fwd_pct": 67.1, "bwd": 22, "bwd_comp": 22, "bwd_pct": 100.0, "lat": 18, "lat_comp": 17, "lat_pct": 94.4, "lng": 24, "lng_comp": 11, "lng_pct": 45.8, "thru": 6, "thru_comp": 2, "thru_pct": 33.3}, "duels": {"aerial": 8, "aerial_won": 7, "aerial_pct": 87.5, "ground": 41, "ground_won": 26, "ground_pct": 63.4, "offensive": 15, "offensive_won": 8, "offensive_pct": 53.3, "v1_att": 12, "v1_att_won": 10, "v1_att_pct": 83.3, "v1_def": 16, "v1_def_won": 4, "v1_def_pct": 25.0, "second_ball": 3, "second_ball_won": 0, "second_ball_pct": 0.0}, "defending": {"recovery": 7, "interception": 12, "clearance": 8, "blocked_shots": 1, "missed_marking": 3, "fouls": 12, "fouls_won": 9}}, "ball_lost": {"total": 25, "final": 10, "middle": 9, "own": 6, "kept": 28}}, "full_time": {"match": {"opposition": "QPR", "date": "11 Apr 2026", "age_group": "16s", "venue": "Home", "competition": "Friendly", "formation": "1-3-5-2", "result": "L", "goal_scored": 1, "goal_conceded": 2, "play_time_min": 85.2, "home_team": "16s Peterborough"}, "possession": {"pboro_pct": 47.4, "opp_pct": 52.6, "pboro_min": 23.2, "opp_min": 25.8, "ball_in_play_min": 49.0}, "final_third": {"pboro_total": 43, "opp_total": 45, "pboro_open_play": 26, "opp_open_play": 28, "pboro_throw_in": 9, "opp_throw_in": 5, "pboro_transition": 8, "opp_transition": 12}, "touches_box": {"pboro": 8, "opp": 17}, "shots": {"pboro": {"total": 11, "on_target": 4, "off_target": 7, "blocked": 0, "in_box": 6, "on_target_pct": 36.4, "off_target_pct": 63.6}, "opp": {"total": 10, "on_target": 7, "off_target": 0, "blocked": 3, "in_box": 10, "on_target_pct": 70.0, "blocked_pct": 30.0}, "pboro_chances": 13, "opp_chances": 11}, "shot_chances": {"pboro_open_play": 8, "opp_open_play": 7, "pboro_transition": 2, "opp_transition": 3, "pboro_set_play": 1, "opp_set_play": 1, "pboro_restart": 1, "opp_restart": 0, "pboro_cross": 5, "opp_cross": 3, "pboro_counter": 1, "opp_counter": 1, "pboro_through": 2, "opp_through": 3}, "attacking_phase": {"build_the_attack": {"total": 27, "successful": 16, "unsuccessful": 11, "turnovers": 7, "direct_play": 10, "reach_opp_half": 13, "succ_pct": 59.3, "unsucc_pct": 40.7}, "create": {"total": 18, "successful": 8, "unsuccessful": 10, "succ_pct": 44.4, "unsucc_pct": 55.6}, "crosses": {"pboro_total": 7, "pboro_succ": 4, "pboro_unsucc": 3, "pboro_succ_pct": 57.1, "opp_total": 16, "opp_succ": 2, "opp_unsucc": 14, "opp_succ_pct": 12.5}, "high_block": {"total": 18, "successful": 11, "unsuccessful": 7, "regain_opp_half": 2, "force_error": 1, "succ_pct": 61.1, "unsucc_pct": 38.9}, "mid_block": {"total": 10, "successful": 6, "unsuccessful": 4, "succ_pct": 60.0, "unsucc_pct": 40.0}, "low_block": {"total": 3, "successful": 3, "unsuccessful": 0, "succ_pct": 100.0, "unsucc_pct": 0.0}}, "transitions": {"to_attack": {"total": 60, "counter": 2, "final_third": 8, "middle_area": 20, "own_third": 32}, "to_defence": {"total": 76, "opp_counter": 3, "final_third": 35, "middle_area": 29, "own_third": 12}}, "set_plays": {"pboro_corners": 5, "opp_corners": 6, "pboro_goal_kicks": 3, "opp_goal_kicks": 9, "pboro_throw_ins": 21, "opp_throw_ins": 19, "pboro_free_kicks": 19, "opp_free_kicks": 6, "pboro_throw_in_final_third": 9, "opp_throw_in_final_third": 5, "pboro_free_kick_final_third": 1, "opp_free_kick_final_third": 4}, "attacking_stats": {"passing": {"total": 246, "comp": 192, "comp_pct": 78.0, "fwd": 135, "fwd_comp": 91, "fwd_pct": 67.4, "bwd": 52, "bwd_comp": 51, "bwd_pct": 98.1, "lat": 51, "lat_comp": 48, "lat_pct": 94.1, "lng": 40, "lng_comp": 16, "lng_pct": 40.0, "thru": 10, "thru_comp": 5, "thru_pct": 50.0}, "duels": {"aerial": 14, "aerial_won": 9, "aerial_pct": 64.3, "ground": 82, "ground_won": 42, "ground_pct": 51.2, "offensive": 31, "offensive_won": 18, "offensive_pct": 58.1, "v1_att": 34, "v1_att_won": 25, "v1_att_pct": 73.5, "v1_def": 26, "v1_def_won": 9, "v1_def_pct": 34.6, "second_ball": 5, "second_ball_won": 2, "second_ball_pct": 40.0}, "defending": {"recovery": 17, "interception": 24, "clearance": 15, "blocked_shots": 3, "missed_marking": 5, "fouls": 17, "fouls_won": 13}}, "ball_lost": {"total": 44, "final": 22, "middle": 12, "own": 10, "kept": 68}}}, "shot_map": [{"team": "opp", "x": 95.0, "y": 66.0, "goal": false, "on_target": false, "off_target": false, "blocked": true, "in_box": true, "half": "1st Half"}, {"team": "pboro", "x": 77.0, "y": 45.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": false, "half": "1st Half"}, {"team": "opp", "x": 90.0, "y": 57.0, "goal": false, "on_target": false, "off_target": false, "blocked": true, "in_box": true, "half": "1st Half"}, {"team": "opp", "x": 87.0, "y": 64.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "opp", "x": 90.0, "y": 39.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "opp", "x": 98.0, "y": 59.0, "goal": true, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "opp", "x": 95.0, "y": 48.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "pboro", "x": 88.0, "y": 62.0, "goal": true, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "pboro", "x": 89.0, "y": 41.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "pboro", "x": 93.0, "y": 42.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "pboro", "x": 92.0, "y": 53.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": true, "half": "1st Half"}, {"team": "opp", "x": 93.0, "y": 45.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "2nd Half"}, {"team": "opp", "x": 86.0, "y": 72.0, "goal": false, "on_target": false, "off_target": false, "blocked": true, "in_box": true, "half": "2nd Half"}, {"team": "pboro", "x": 82.0, "y": 32.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": false, "half": "2nd Half"}, {"team": "opp", "x": 93.0, "y": 56.0, "goal": true, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "2nd Half"}, {"team": "opp", "x": 93.0, "y": 61.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "2nd Half"}, {"team": "pboro", "x": 83.0, "y": 28.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": false, "half": "2nd Half"}, {"team": "pboro", "x": 78.0, "y": 28.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": false, "half": "2nd Half"}, {"team": "pboro", "x": 91.0, "y": 49.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": true, "half": "2nd Half"}, {"team": "pboro", "x": 96.0, "y": 44.0, "goal": false, "on_target": true, "off_target": false, "blocked": false, "in_box": true, "half": "2nd Half"}, {"team": "pboro", "x": 83.0, "y": 49.0, "goal": false, "on_target": false, "off_target": true, "blocked": false, "in_box": false, "half": "2nd Half"}], "players": {"full_time": {"A.Akinsanya": {"events": 31, "duration": 620.0, "duration_min": 10.3, "positive": 12, "negative": 3, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 9, "backward_pass": 5, "lateral_pass": 2, "long_kick": 2, "diagonal_pass": 1, "through_pass": 0, "cross": 0, "v1_attack": 2, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 13, "pass_uncompleted": 3, "kept_possession": 2, "lost_possession": 0, "pass_total": 16, "pass_pct": 81.2, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 4, "ground_duel": 1, "aerial_duel": 1, "interception": 4, "clearance": 0, "tackles": 1, "won_fouls": 2, "fouls": 0, "blocked_shots": 3, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Fraser-Harris": {"events": 49, "duration": 980.0, "duration_min": 16.3, "positive": 9, "negative": 2, "crit_pos": 1, "crit_neg": 2, "in_possession": {"forward_pass": 19, "backward_pass": 5, "lateral_pass": 10, "long_kick": 5, "diagonal_pass": 2, "through_pass": 0, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 29, "pass_uncompleted": 5, "kept_possession": 1, "lost_possession": 2, "pass_total": 34, "pass_pct": 85.3, "lost_final_third": 0, "lost_middle_third": 1, "lost_own_third": 1}, "out_of_possession": {"recovery": 4, "v1_defense": 0, "ground_duel": 3, "aerial_duel": 4, "interception": 2, "clearance": 7, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Okoli": {"events": 35, "duration": 700.0, "duration_min": 11.7, "positive": 4, "negative": 4, "crit_pos": 3, "crit_neg": 0, "in_possession": {"forward_pass": 3, "backward_pass": 9, "lateral_pass": 2, "long_kick": 0, "diagonal_pass": 0, "through_pass": 1, "cross": 1, "v1_attack": 3, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 12, "pass_uncompleted": 3, "kept_possession": 12, "lost_possession": 8, "pass_total": 15, "pass_pct": 80.0, "lost_final_third": 6, "lost_middle_third": 2, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 1, "ground_duel": 3, "aerial_duel": 2, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "D.Parish (T)": {"events": 14, "duration": 280.0, "duration_min": 4.7, "positive": 1, "negative": 3, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 0, "backward_pass": 1, "lateral_pass": 2, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 2, "v1_attack": 4, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 4, "pass_uncompleted": 1, "kept_possession": 5, "lost_possession": 3, "pass_total": 5, "pass_pct": 80.0, "lost_final_third": 2, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 3, "ground_duel": 0, "aerial_duel": 0, "interception": 1, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "E.Lake": {"events": 23, "duration": 460.0, "duration_min": 7.7, "positive": 5, "negative": 4, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 10, "backward_pass": 2, "lateral_pass": 0, "long_kick": 1, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 8, "pass_uncompleted": 4, "kept_possession": 1, "lost_possession": 1, "pass_total": 12, "pass_pct": 66.7, "lost_final_third": 0, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 4, "ground_duel": 0, "aerial_duel": 0, "interception": 3, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "G.Mfuri": {"events": 27, "duration": 540.0, "duration_min": 9.0, "positive": 4, "negative": 4, "crit_pos": 3, "crit_neg": 0, "in_possession": {"forward_pass": 3, "backward_pass": 4, "lateral_pass": 5, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 3, "v1_attack": 3, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 12, "pass_uncompleted": 3, "kept_possession": 6, "lost_possession": 5, "pass_total": 15, "pass_pct": 80.0, "lost_final_third": 4, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 1, "ground_duel": 3, "aerial_duel": 2, "interception": 2, "clearance": 0, "tackles": 1, "won_fouls": 0, "fouls": 2, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 1}, "gk": {}}, "H.Meadwell-Ludlow": {"events": 25, "duration": 500.0, "duration_min": 8.3, "positive": 7, "negative": 5, "crit_pos": 2, "crit_neg": 2, "in_possession": {"forward_pass": 8, "backward_pass": 4, "lateral_pass": 0, "long_kick": 2, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 10, "pass_uncompleted": 3, "kept_possession": 3, "lost_possession": 3, "pass_total": 13, "pass_pct": 76.9, "lost_final_third": 1, "lost_middle_third": 0, "lost_own_third": 2}, "out_of_possession": {"recovery": 1, "v1_defense": 5, "ground_duel": 4, "aerial_duel": 0, "interception": 4, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "H.Moyes": {"events": 14, "duration": 280.0, "duration_min": 4.7, "positive": 3, "negative": 2, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 4, "backward_pass": 0, "lateral_pass": 0, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 2, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 3, "pass_uncompleted": 2, "kept_possession": 4, "lost_possession": 2, "pass_total": 5, "pass_pct": 60.0, "lost_final_third": 0, "lost_middle_third": 2, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 4, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 2, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "J.Laotan": {"events": 19, "duration": 380.0, "duration_min": 6.3, "positive": 3, "negative": 2, "crit_pos": 2, "crit_neg": 1, "in_possession": {"forward_pass": 7, "backward_pass": 6, "lateral_pass": 0, "long_kick": 3, "diagonal_pass": 1, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 10, "pass_uncompleted": 3, "kept_possession": 0, "lost_possession": 1, "pass_total": 13, "pass_pct": 76.9, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 1}, "out_of_possession": {"recovery": 1, "v1_defense": 0, "ground_duel": 2, "aerial_duel": 2, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "J.To": {"events": 30, "duration": 600.0, "duration_min": 10.0, "positive": 0, "negative": 5, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 6, "backward_pass": 3, "lateral_pass": 4, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 3, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 12, "pass_uncompleted": 1, "kept_possession": 8, "lost_possession": 9, "pass_total": 13, "pass_pct": 92.3, "lost_final_third": 4, "lost_middle_third": 1, "lost_own_third": 4}, "out_of_possession": {"recovery": 0, "v1_defense": 1, "ground_duel": 3, "aerial_duel": 0, "interception": 0, "clearance": 1, "tackles": 0, "won_fouls": 0, "fouls": 1, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "L.Briggs": {"events": 11, "duration": 220.0, "duration_min": 3.7, "positive": 1, "negative": 0, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 6, "backward_pass": 0, "lateral_pass": 5, "long_kick": 5, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 8, "pass_uncompleted": 3, "kept_possession": 0, "lost_possession": 0, "pass_total": 11, "pass_pct": 72.7, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {"Defend the Space": 2}}, "M.Norville": {"events": 22, "duration": 440.0, "duration_min": 7.3, "positive": 3, "negative": 0, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 10, "backward_pass": 6, "lateral_pass": 4, "long_kick": 1, "diagonal_pass": 1, "through_pass": 1, "cross": 0, "v1_attack": 1, "acceleration": 2, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 14, "pass_uncompleted": 6, "kept_possession": 5, "lost_possession": 0, "pass_total": 20, "pass_pct": 70.0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 2, "clearance": 1, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 2, "goals": 1, "assists": 0}, "gk": {"Defend the Space": 1}}, "M.Shakur": {"events": 16, "duration": 320.0, "duration_min": 5.3, "positive": 0, "negative": 3, "crit_pos": 1, "crit_neg": 1, "in_possession": {"forward_pass": 3, "backward_pass": 0, "lateral_pass": 5, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 2, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 7, "pass_uncompleted": 1, "kept_possession": 6, "lost_possession": 1, "pass_total": 8, "pass_pct": 87.5, "lost_final_third": 1, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 0, "ground_duel": 3, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "P.Junior Sango": {"events": 31, "duration": 620.0, "duration_min": 10.3, "positive": 3, "negative": 3, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 2, "backward_pass": 4, "lateral_pass": 1, "long_kick": 2, "diagonal_pass": 0, "through_pass": 1, "cross": 2, "v1_attack": 11, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 7, "pass_uncompleted": 2, "kept_possession": 13, "lost_possession": 6, "pass_total": 9, "pass_pct": 77.8, "lost_final_third": 3, "lost_middle_third": 3, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 3, "aerial_duel": 0, "interception": 3, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 1, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "S.Miljkovic": {"events": 44, "duration": 880.0, "duration_min": 14.7, "positive": 15, "negative": 10, "crit_pos": 5, "crit_neg": 1, "in_possession": {"forward_pass": 13, "backward_pass": 4, "lateral_pass": 2, "long_kick": 2, "diagonal_pass": 2, "through_pass": 1, "cross": 1, "v1_attack": 4, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 15, "pass_uncompleted": 6, "kept_possession": 5, "lost_possession": 0, "pass_total": 21, "pass_pct": 71.4, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 7, "v1_defense": 7, "ground_duel": 7, "aerial_duel": 2, "interception": 4, "clearance": 4, "tackles": 0, "won_fouls": 3, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "T.Al-Sammour": {"events": 43, "duration": 860.0, "duration_min": 14.3, "positive": 2, "negative": 0, "crit_pos": 3, "crit_neg": 1, "in_possession": {"forward_pass": 25, "backward_pass": 0, "lateral_pass": 9, "long_kick": 10, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 27, "pass_uncompleted": 7, "kept_possession": 1, "lost_possession": 1, "pass_total": 34, "pass_pct": 79.4, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 1}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 2, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {"Defend the Space": 4, "Defend the line (Cross)": 3, "Off target": 2, "Counter Kick": 3, "Conceded": 2, "On target": 4, "1v1": 2, "Save": 3}}, "T.Fekete": {"events": 20, "duration": 400.0, "duration_min": 6.7, "positive": 1, "negative": 5, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 7, "backward_pass": 0, "lateral_pass": 2, "long_kick": 3, "diagonal_pass": 0, "through_pass": 2, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 7, "pass_uncompleted": 2, "kept_possession": 1, "lost_possession": 5, "pass_total": 9, "pass_pct": 77.8, "lost_final_third": 3, "lost_middle_third": 1, "lost_own_third": 1}, "out_of_possession": {"recovery": 0, "v1_defense": 3, "ground_duel": 1, "aerial_duel": 1, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}}, "1st_half": {"A.Akinsanya": {"events": 28, "duration": 560.0, "duration_min": 9.3, "positive": 11, "negative": 2, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 9, "backward_pass": 5, "lateral_pass": 2, "long_kick": 2, "diagonal_pass": 1, "through_pass": 0, "cross": 0, "v1_attack": 2, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 13, "pass_uncompleted": 3, "kept_possession": 2, "lost_possession": 0, "pass_total": 16, "pass_pct": 81.2, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 3, "ground_duel": 1, "aerial_duel": 0, "interception": 4, "clearance": 0, "tackles": 1, "won_fouls": 2, "fouls": 0, "blocked_shots": 2, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Fraser-Harris": {"events": 22, "duration": 440.0, "duration_min": 7.3, "positive": 4, "negative": 1, "crit_pos": 0, "crit_neg": 2, "in_possession": {"forward_pass": 7, "backward_pass": 2, "lateral_pass": 7, "long_kick": 2, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 14, "pass_uncompleted": 2, "kept_possession": 0, "lost_possession": 2, "pass_total": 16, "pass_pct": 87.5, "lost_final_third": 0, "lost_middle_third": 1, "lost_own_third": 1}, "out_of_possession": {"recovery": 2, "v1_defense": 0, "ground_duel": 2, "aerial_duel": 2, "interception": 0, "clearance": 2, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Okoli": {"events": 20, "duration": 400.0, "duration_min": 6.7, "positive": 2, "negative": 4, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 1, "backward_pass": 7, "lateral_pass": 1, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 2, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 8, "pass_uncompleted": 1, "kept_possession": 7, "lost_possession": 4, "pass_total": 9, "pass_pct": 88.9, "lost_final_third": 4, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 1, "ground_duel": 1, "aerial_duel": 2, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "D.Parish (T)": null, "E.Lake": {"events": 16, "duration": 320.0, "duration_min": 5.3, "positive": 3, "negative": 3, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 7, "backward_pass": 2, "lateral_pass": 0, "long_kick": 1, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 5, "pass_uncompleted": 4, "kept_possession": 1, "lost_possession": 1, "pass_total": 9, "pass_pct": 55.6, "lost_final_third": 0, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 2, "ground_duel": 0, "aerial_duel": 0, "interception": 2, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "G.Mfuri": {"events": 17, "duration": 340.0, "duration_min": 5.7, "positive": 4, "negative": 3, "crit_pos": 3, "crit_neg": 0, "in_possession": {"forward_pass": 2, "backward_pass": 4, "lateral_pass": 3, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 3, "v1_attack": 2, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 10, "pass_uncompleted": 2, "kept_possession": 5, "lost_possession": 1, "pass_total": 12, "pass_pct": 83.3, "lost_final_third": 1, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 1, "ground_duel": 2, "aerial_duel": 2, "interception": 2, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 1}, "gk": {}}, "H.Meadwell-Ludlow": null, "H.Moyes": null, "J.Laotan": null, "J.To": {"events": 17, "duration": 340.0, "duration_min": 5.7, "positive": 0, "negative": 3, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 3, "backward_pass": 0, "lateral_pass": 4, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 3, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 6, "pass_uncompleted": 1, "kept_possession": 5, "lost_possession": 7, "pass_total": 7, "pass_pct": 85.7, "lost_final_third": 4, "lost_middle_third": 1, "lost_own_third": 2}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 3, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 1, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "L.Briggs": null, "M.Norville": {"events": 22, "duration": 440.0, "duration_min": 7.3, "positive": 3, "negative": 0, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 10, "backward_pass": 6, "lateral_pass": 4, "long_kick": 1, "diagonal_pass": 1, "through_pass": 1, "cross": 0, "v1_attack": 1, "acceleration": 2, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 14, "pass_uncompleted": 6, "kept_possession": 5, "lost_possession": 0, "pass_total": 20, "pass_pct": 70.0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 2, "clearance": 1, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 2, "goals": 1, "assists": 0}, "gk": {"Defend the Space": 1}}, "M.Shakur": {"events": 16, "duration": 320.0, "duration_min": 5.3, "positive": 0, "negative": 3, "crit_pos": 1, "crit_neg": 1, "in_possession": {"forward_pass": 3, "backward_pass": 0, "lateral_pass": 5, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 2, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 7, "pass_uncompleted": 1, "kept_possession": 6, "lost_possession": 1, "pass_total": 8, "pass_pct": 87.5, "lost_final_third": 1, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 0, "ground_duel": 3, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "P.Junior Sango": {"events": 12, "duration": 240.0, "duration_min": 4.0, "positive": 2, "negative": 2, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 0, "backward_pass": 2, "lateral_pass": 0, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 2, "v1_attack": 5, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 3, "pass_uncompleted": 1, "kept_possession": 4, "lost_possession": 2, "pass_total": 4, "pass_pct": 75.0, "lost_final_third": 2, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 2, "aerial_duel": 0, "interception": 2, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "S.Miljkovic": {"events": 19, "duration": 380.0, "duration_min": 6.3, "positive": 4, "negative": 5, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 5, "backward_pass": 2, "lateral_pass": 2, "long_kick": 1, "diagonal_pass": 1, "through_pass": 1, "cross": 0, "v1_attack": 3, "acceleration": 1, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 9, "pass_uncompleted": 1, "kept_possession": 4, "lost_possession": 0, "pass_total": 10, "pass_pct": 90.0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 4, "v1_defense": 3, "ground_duel": 5, "aerial_duel": 0, "interception": 0, "clearance": 2, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "T.Al-Sammour": {"events": 28, "duration": 560.0, "duration_min": 9.3, "positive": 2, "negative": 0, "crit_pos": 1, "crit_neg": 1, "in_possession": {"forward_pass": 18, "backward_pass": 0, "lateral_pass": 5, "long_kick": 7, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 18, "pass_uncompleted": 5, "kept_possession": 1, "lost_possession": 1, "pass_total": 23, "pass_pct": 78.3, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 1}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 2, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {"Defend the Space": 3, "Defend the line (Cross)": 1, "Off target": 2, "Counter Kick": 1, "Conceded": 1, "On target": 1, "1v1": 1, "Save": 1}}, "T.Fekete": null}, "2nd_half": {"A.Akinsanya": {"events": 3, "duration": 60.0, "duration_min": 1.0, "positive": 1, "negative": 1, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 0, "backward_pass": 0, "lateral_pass": 0, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 0, "pass_uncompleted": 0, "kept_possession": 0, "lost_possession": 0, "pass_total": 0, "pass_pct": 0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 1, "ground_duel": 0, "aerial_duel": 1, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 1, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Fraser-Harris": {"events": 27, "duration": 540.0, "duration_min": 9.0, "positive": 5, "negative": 1, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 12, "backward_pass": 3, "lateral_pass": 3, "long_kick": 3, "diagonal_pass": 2, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 15, "pass_uncompleted": 3, "kept_possession": 1, "lost_possession": 0, "pass_total": 18, "pass_pct": 83.3, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 2, "v1_defense": 0, "ground_duel": 1, "aerial_duel": 2, "interception": 2, "clearance": 5, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "C.Okoli": {"events": 15, "duration": 300.0, "duration_min": 5.0, "positive": 2, "negative": 0, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 2, "backward_pass": 2, "lateral_pass": 1, "long_kick": 0, "diagonal_pass": 0, "through_pass": 1, "cross": 1, "v1_attack": 1, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 4, "pass_uncompleted": 2, "kept_possession": 5, "lost_possession": 4, "pass_total": 6, "pass_pct": 66.7, "lost_final_third": 2, "lost_middle_third": 2, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 2, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "D.Parish (T)": {"events": 14, "duration": 280.0, "duration_min": 4.7, "positive": 1, "negative": 3, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 0, "backward_pass": 1, "lateral_pass": 2, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 2, "v1_attack": 4, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 4, "pass_uncompleted": 1, "kept_possession": 5, "lost_possession": 3, "pass_total": 5, "pass_pct": 80.0, "lost_final_third": 2, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 1, "v1_defense": 3, "ground_duel": 0, "aerial_duel": 0, "interception": 1, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}, "E.Lake": {"events": 7, "duration": 140.0, "duration_min": 2.3, "positive": 2, "negative": 1, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 3, "backward_pass": 0, "lateral_pass": 0, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 3, "pass_uncompleted": 0, "kept_possession": 0, "lost_possession": 0, "pass_total": 3, "pass_pct": 100.0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 2, "ground_duel": 0, "aerial_duel": 0, "interception": 1, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "G.Mfuri": {"events": 10, "duration": 200.0, "duration_min": 3.3, "positive": 0, "negative": 1, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 1, "backward_pass": 0, "lateral_pass": 2, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 2, "pass_uncompleted": 1, "kept_possession": 1, "lost_possession": 4, "pass_total": 3, "pass_pct": 66.7, "lost_final_third": 3, "lost_middle_third": 1, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 1, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 1, "won_fouls": 0, "fouls": 2, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "H.Meadwell-Ludlow": {"events": 25, "duration": 500.0, "duration_min": 8.3, "positive": 7, "negative": 5, "crit_pos": 2, "crit_neg": 2, "in_possession": {"forward_pass": 8, "backward_pass": 4, "lateral_pass": 0, "long_kick": 2, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 1, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 10, "pass_uncompleted": 3, "kept_possession": 3, "lost_possession": 3, "pass_total": 13, "pass_pct": 76.9, "lost_final_third": 1, "lost_middle_third": 0, "lost_own_third": 2}, "out_of_possession": {"recovery": 1, "v1_defense": 5, "ground_duel": 4, "aerial_duel": 0, "interception": 4, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "H.Moyes": {"events": 14, "duration": 280.0, "duration_min": 4.7, "positive": 3, "negative": 2, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 4, "backward_pass": 0, "lateral_pass": 0, "long_kick": 1, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 2, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 3, "pass_uncompleted": 2, "kept_possession": 4, "lost_possession": 2, "pass_total": 5, "pass_pct": 60.0, "lost_final_third": 0, "lost_middle_third": 2, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 4, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 2, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "J.Laotan": {"events": 19, "duration": 380.0, "duration_min": 6.3, "positive": 3, "negative": 2, "crit_pos": 2, "crit_neg": 1, "in_possession": {"forward_pass": 7, "backward_pass": 6, "lateral_pass": 0, "long_kick": 3, "diagonal_pass": 1, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 10, "pass_uncompleted": 3, "kept_possession": 0, "lost_possession": 1, "pass_total": 13, "pass_pct": 76.9, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 1}, "out_of_possession": {"recovery": 1, "v1_defense": 0, "ground_duel": 2, "aerial_duel": 2, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "J.To": {"events": 13, "duration": 260.0, "duration_min": 4.3, "positive": 0, "negative": 2, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 3, "backward_pass": 3, "lateral_pass": 0, "long_kick": 0, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 6, "pass_uncompleted": 0, "kept_possession": 3, "lost_possession": 2, "pass_total": 6, "pass_pct": 100.0, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 2}, "out_of_possession": {"recovery": 0, "v1_defense": 1, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 1, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "L.Briggs": {"events": 11, "duration": 220.0, "duration_min": 3.7, "positive": 1, "negative": 0, "crit_pos": 0, "crit_neg": 0, "in_possession": {"forward_pass": 6, "backward_pass": 0, "lateral_pass": 5, "long_kick": 5, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 8, "pass_uncompleted": 3, "kept_possession": 0, "lost_possession": 0, "pass_total": 11, "pass_pct": 72.7, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {"Defend the Space": 2}}, "M.Norville": null, "M.Shakur": null, "P.Junior Sango": {"events": 19, "duration": 380.0, "duration_min": 6.3, "positive": 1, "negative": 1, "crit_pos": 1, "crit_neg": 0, "in_possession": {"forward_pass": 2, "backward_pass": 2, "lateral_pass": 1, "long_kick": 2, "diagonal_pass": 0, "through_pass": 1, "cross": 0, "v1_attack": 6, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 4, "pass_uncompleted": 1, "kept_possession": 9, "lost_possession": 4, "pass_total": 5, "pass_pct": 80.0, "lost_final_third": 1, "lost_middle_third": 3, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 1, "aerial_duel": 0, "interception": 1, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 1, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "S.Miljkovic": {"events": 25, "duration": 500.0, "duration_min": 8.3, "positive": 11, "negative": 5, "crit_pos": 4, "crit_neg": 1, "in_possession": {"forward_pass": 8, "backward_pass": 2, "lateral_pass": 0, "long_kick": 1, "diagonal_pass": 1, "through_pass": 0, "cross": 1, "v1_attack": 1, "acceleration": 0, "balls_behind": 1, "touches_box": 0}, "ball_retention": {"pass_completed": 6, "pass_uncompleted": 5, "kept_possession": 1, "lost_possession": 0, "pass_total": 11, "pass_pct": 54.5, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 3, "v1_defense": 4, "ground_duel": 2, "aerial_duel": 2, "interception": 4, "clearance": 2, "tackles": 0, "won_fouls": 2, "fouls": 0, "blocked_shots": 0, "second_ball": 1}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {}}, "T.Al-Sammour": {"events": 15, "duration": 300.0, "duration_min": 5.0, "positive": 0, "negative": 0, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 7, "backward_pass": 0, "lateral_pass": 4, "long_kick": 3, "diagonal_pass": 0, "through_pass": 0, "cross": 0, "v1_attack": 0, "acceleration": 0, "balls_behind": 0, "touches_box": 0}, "ball_retention": {"pass_completed": 9, "pass_uncompleted": 2, "kept_possession": 0, "lost_possession": 0, "pass_total": 11, "pass_pct": 81.8, "lost_final_third": 0, "lost_middle_third": 0, "lost_own_third": 0}, "out_of_possession": {"recovery": 0, "v1_defense": 0, "ground_duel": 0, "aerial_duel": 0, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 1, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 0, "goals": 0, "assists": 0}, "gk": {"1v1": 1, "Save": 2, "On target": 3, "Conceded": 1, "Defend the line (Cross)": 2, "Counter Kick": 2, "Defend the Space": 1}}, "T.Fekete": {"events": 20, "duration": 400.0, "duration_min": 6.7, "positive": 1, "negative": 5, "crit_pos": 2, "crit_neg": 0, "in_possession": {"forward_pass": 7, "backward_pass": 0, "lateral_pass": 2, "long_kick": 3, "diagonal_pass": 0, "through_pass": 2, "cross": 0, "v1_attack": 1, "acceleration": 0, "balls_behind": 2, "touches_box": 0}, "ball_retention": {"pass_completed": 7, "pass_uncompleted": 2, "kept_possession": 1, "lost_possession": 5, "pass_total": 9, "pass_pct": 77.8, "lost_final_third": 3, "lost_middle_third": 1, "lost_own_third": 1}, "out_of_possession": {"recovery": 0, "v1_defense": 3, "ground_duel": 1, "aerial_duel": 1, "interception": 0, "clearance": 0, "tackles": 0, "won_fouls": 0, "fouls": 0, "blocked_shots": 0, "second_ball": 0}, "shots": {"total": 0, "on_target": 1, "goals": 0, "assists": 0}, "gk": {}}}}, "all_games": []};
+    _globalData=d;
+    if(d.halves&&d.halves.full_time) d.team_report=d.halves.full_time;
+    $('loading').style.display='none';
+    $('app').style.display='block';
+    _render(d);
+  }catch(err){$('loading').innerHTML='❌ 오류: '+err.message;console.error(err);}
+}
+init();
+</script>
